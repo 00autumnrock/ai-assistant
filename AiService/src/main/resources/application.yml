@@ -1,0 +1,81 @@
+spring:
+  application:
+    name: AiService
+  profiles:
+    active: dev
+  data:
+    redis:
+      host: localhost
+      port : 59000
+      password: ${SPRING_DATA_REDIS_PASSWORD}
+      ttl : 3600
+      timeout : 30000
+  mail:
+    host: smtp.qq.com
+    port : 587
+    username: ${MAIL_USERNAME}
+    password: ${SPRING_MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+
+server:
+  port: 8105
+  servlet:
+    context-path: /api/ai
+
+
+logging:
+  level:
+    dev.langchain4j.mcp: DEBUG
+
+rag:
+  docs-path: ${RAG_DOCS_PATH:./AiService/src/main/resources/docs}
+  recall-top-n: 20
+  rerank-top-k: 5
+  rerank-min-score: 0.2
+
+pgvector:
+  database: dp
+  host: localhost
+  port : 54329
+  user: root
+  password: ${PGVECTOR_PASSWORD}
+  table: dp_embedding
+
+
+
+langchain4j:
+  community:
+    dashscope:
+      chat-model:
+        model-name: qwen-plus
+        api-key: ${LANGCHAIN4J_COMMUNITY_DASHSCOPE_CHAT_MODEL_API_KEY}
+      streaming-chat-model:
+        model-name: qwen-plus
+        api-key: ${LANGCHAIN4J_COMMUNITY_DASHSCOPE_STREAMING_CHAT_MODEL_API_KEY}
+      embedding-model:
+        model-name: text-embedding-v4
+        api-key: ${LANGCHAIN4J_COMMUNITY_DASHSCOPE_EMBEDDING_MODEL_API_KEY}
+
+bigmodel:
+  api-key: ${BIGMODEL_API_KEY}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+  health:
+    mail:
+      enabled: false
+rerank:
+  model-name: qwen3-rerank
+spring.cloud.nacos.discovery.server-addr: localhost:18375

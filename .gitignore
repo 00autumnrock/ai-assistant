@@ -1,0 +1,14 @@
+**/target/
+**/node_modules/
+**/dist/
+**/.idea/
+**/.agents/
+**/.feisuan/
+**/__pycache__/
+**/runtime/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key

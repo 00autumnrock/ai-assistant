@@ -1,0 +1,20 @@
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 59000
+      password: ${SPRING_DATA_REDIS_PASSWORD}
+      ttl: 3600
+      timeout: 30000
+
+pgvector:
+  database: dp
+  host: localhost
+  port : 54329
+  user: root
+  password: ${PGVECTOR_PASSWORD}
+  table: dp_embedding
+
+rag:
+  docs-path: ${RAG_DOCS_PATH:./AiService/src/main/resources/docs}
+spring.cloud.nacos.discovery.ip: 127.0.0.1
